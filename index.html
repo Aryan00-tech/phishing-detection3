@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>AI Phishing Detection System</title>
+
+<style>
+
+body{
+font-family:Arial;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#000428);
+background-size:400% 400%;
+animation: gradientBG 10s ease infinite;
+color:white;
+}
+
+@keyframes gradientBG{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+background:rgba(255,255,255,0.1);
+padding:40px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+text-align:center;
+transition:0.5s;
+width:350px;
+}
+
+.container:hover{
+transform:rotateY(10deg) rotateX(10deg) scale(1.05);
+}
+
+.robot{
+animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0px);}
+50%{transform:translateY(-20px);}
+100%{transform:translateY(0px);}
+}
+
+input{
+padding:10px;
+width:250px;
+border-radius:10px;
+border:none;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:10px;
+background:#00c6ff;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#0072ff;
+}
+
+.result{
+margin-top:20px;
+font-size:18px;
+}
+
+.meter{
+margin-top:15px;
+height:20px;
+background:#444;
+border-radius:10px;
+overflow:hidden;
+}
+
+.bar{
+height:100%;
+background:#00ff9d;
+width:0%;
+transition:1s;
+}
+
+.scanner{
+width:200px;
+height:4px;
+background:linear-gradient(90deg,transparent,#00f7ff,transparent);
+margin:20px auto;
+animation: scan 2s linear infinite;
+}
+
+@keyframes scan{
+0%{transform:translateX(-100px);}
+100%{transform:translateX(100px);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<img class="robot" src="https://cdn-icons-png.flaticon.com/512/4712/4712027.png" width="80">
+
+<h2>🤖 AI Phishing Detector</h2>
+
+<img src="https://media.giphy.com/media/L8K62iTDkzGX6/giphy.gif" width="120">
+
+<br><br>
+
+<form method="POST">
+
+<input type="text" name="url" placeholder="Enter website URL" required>
+
+<br><br>
+
+<button type="submit">Check Website</button>
+
+</form>
+
+<div class="scanner"></div>
+
+<div class="result">
+
+{{ result }}
+
+</div>
+
+<div class="meter">
+
+<div class="bar" id="bar"></div>
+
+</div>
+
+</div>
+
+<script>
+
+let score = "{{score}}"
+
+let percent = score * 20
+
+document.getElementById("bar").style.width = percent + "%"
+
+function speak(text){
+
+let speech = new SpeechSynthesisUtterance()
+
+speech.text = text
+
+speech.lang = "en-US"
+
+window.speechSynthesis.speak(speech)
+
+}
+
+let result = "{{result}}"
+
+if(result.includes("Safe")){
+speak("This website appears safe")
+}
+
+if(result.includes("Unsafe")){
+speak("Warning. This website may be phishing")
+}
+
+</script>
+
+</body>
+</html>
